@@ -49,8 +49,19 @@ function draw() {
   background('#ff6647');
 
   fill('#ff2a00')
-  text("2020 Big Mac Index", 25, 125)
-  textSize(150)
+  push();
+    
+    textSize(windowHeight/8)
+    text("2020 Big Mac Index", 25, windowHeight/8)
+  pop();
+
+  push();
+    fill('#ff2a00')
+    textStyle(BOLD)
+    textSize(windowHeight/44)
+    textLeading(windowHeight/44)
+    text("L'altezza dei panini mostra il prezzo del celebre Big Mac \ndi McDonald's (espresso in USD) nel 2020 nella nazione indicata.", 25, windowHeight/5.6)
+  pop();
 
   // per riflettere orizzontalmente e non avere Big Mac volanti
   translate(windowWidth, windowHeight)
@@ -65,7 +76,8 @@ function draw() {
   for (let rowNum = 0; rowNum < myTable.getRowCount(); rowNum++){
 
     let dolPri = myTable.getNum(rowNum, "dollar_price")
-    let altezza = map(dolPri, 0, maxDolPri, 0, windowHeight-200)
+    let altezza = (map(dolPri, 0, maxDolPri, 0, windowHeight-200))
+    let altezzaHamburg = (map(dolPri, 0, maxDolPri, 0, windowHeight-200))/10
 
     if (dolPri > maxDolPri) {
       maxDolPri = dolPri
@@ -73,8 +85,13 @@ function draw() {
     
     push();
       noStroke();
-      fill('#873b08')
-      rect(xPos+25, 50, bigMacWidth/1.5, altezza)
+      // fill('#873b08')
+      // rect(xPos+25, 50, bigMacWidth/1.5, altezza)
+
+      for (let i = 0; i < altezzaHamburg; i++) {
+        fill('#873b08')
+        rect(xPos+25, 50+i*10, bigMacWidth/1.5, 10, 5)
+      }
 
       // lattuga
       if (altezza > 20) {
@@ -85,8 +102,8 @@ function draw() {
       
       // pane inferiore
       fill('#ffcc91')
-      rect(xPos+25, 45, bigMacWidth/1.45, 15)
-      rect(xPos+25, 40, bigMacWidth/1.45, 20, 20)
+      rect(xPos+25, 45, bigMacWidth/1.45, bigMacWidth/2.5)
+      rect(xPos+25, 40, bigMacWidth/1.45, 15, 20)
 
       // formaggio
       if (altezza > 15) {
@@ -97,7 +114,7 @@ function draw() {
 
       // pane superiore
       fill('#ffcc91')
-      rect(xPos+25, altezza+50, bigMacWidth/1.45, 10)
+      rect(xPos+25, altezza+50, bigMacWidth/1.45, bigMacWidth/2.7)
       rect(xPos+25, altezza+55, bigMacWidth/1.45, 15, 20)
     pop();
 
@@ -108,12 +125,23 @@ function draw() {
     name = myTable.getString(rowNum, "name")
 
     // se il cursore passa nella zona assegnata ad una nazione mostra il relativo nome
-    if (mouseX > xPos+25 && mouseX < (xPos+25 + bigMacWidth)) {
-      push();
-        translate(windowWidth, windowHeight)
-        rotate(PI)
-        text(("", name), mouseX, mouseY)
-      pop();
+    if (mouseX > xPos-25 && mouseX < (xPos-25 + bigMacWidth)) {
+      if (mouseX < windowWidth/2) {
+        push();
+          translate(windowWidth, windowHeight)
+          rotate(PI)
+          textSize(150)
+          text(("", name), mouseX, mouseY)
+        pop();
+      } else {
+        push();
+          translate(windowWidth, windowHeight)
+          rotate(PI)
+          textSize(150)
+          text(("", name), mouseX-textWidth(name), mouseY)
+        pop();        
+      }
+
     }
 
   }
