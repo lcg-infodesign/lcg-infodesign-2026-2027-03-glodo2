@@ -5,6 +5,7 @@ let maxDolPri = 0;
 
 
 async function setup() {
+
   createCanvas(windowWidth, windowHeight);
   myTable = await loadTable("assets/datasets/bigmac_3.csv", ",", "header");
 
@@ -36,13 +37,7 @@ async function setup() {
 
 }
 
-// function hamburger () {
-//   push()
-//     noStroke();
-//     fill('#873b08')
-//     rect(xPos+25, windowHeight-200, bigMacWidth/1.45, burgHeight, 10)
-//   pop();
-// }
+
 
 function draw() {
 
@@ -63,6 +58,12 @@ function draw() {
     text("L'altezza dei panini mostra il prezzo del celebre Big Mac \ndi McDonald's (espresso in USD) nel 2020 nella nazione indicata.", 25, windowHeight/5.6)
   pop();
 
+  // push();
+  //   fill('#FFFFFF')
+  //   line(25, windowHeight-40, mouseX, windowHeight-40)
+  //   line(25, (windowHeight-40)/2, mouseX, (windowHeight-40)/2)
+  // pop();
+
   // per riflettere orizzontalmente e non avere Big Mac volanti
   translate(windowWidth, windowHeight)
   rotate(PI)
@@ -82,7 +83,31 @@ function draw() {
     if (dolPri > maxDolPri) {
       maxDolPri = dolPri
     } 
-    
+
+    // per disegnare livelli e relativi prezzi
+    let yLines = 0;
+   
+    for (let r = 1; r < 6; r++) {
+      push();
+        fill('#FFFFFF')
+        yLines = r*100
+        let altezzaLines = (map(yLines, 0, 600, 0, windowHeight-200))
+        push();
+          translate(windowWidth, windowHeight)
+          rotate(PI)
+          textSize(30)
+          linePrice = 6-r*1
+          text(("$"+linePrice), 40, 140+altezzaLines)
+        pop();
+      pop();
+
+      push()
+        stroke('#ff2a00')
+        strokeWeight(5)
+        line(windowWidth-25, 50+altezzaLines, windowWidth-mouseX, 50+altezzaLines)
+      pop();
+    }
+
     push();
       noStroke();
       // fill('#873b08')
@@ -96,7 +121,11 @@ function draw() {
       // lattuga
       if (altezza > 20) {
         fill('#40b800')
-        rect(xPos+25, 55, bigMacWidth/1.45, 10)
+        if (windowWidth > 1920) {
+        rect(xPos+25, 60, bigMacWidth/1.45, 10)
+        } else {
+        rect(xPos+25, 50, bigMacWidth/1.45, 10)
+        }
       }
 
       
@@ -108,13 +137,22 @@ function draw() {
       // formaggio
       if (altezza > 15) {
       fill('#ffbb00')
+      
+      if (windowWidth > 1920) {
       rect(xPos+25, altezza+45, bigMacWidth/1.45, 10)
+      } else {
+      rect(xPos+25, altezza+50, bigMacWidth/1.45, 10)
+      }
       }
 
 
       // pane superiore
       fill('#ffcc91')
-      rect(xPos+25, altezza+50, bigMacWidth/1.45, bigMacWidth/2.7)
+      if (windowWidth > 1920) {
+      rect(xPos+25, altezza+50, bigMacWidth/1.45, bigMacWidth/2.9)
+      } else {
+      rect(xPos+25, altezza+55, bigMacWidth/1.45, bigMacWidth/2.75) 
+      }
       rect(xPos+25, altezza+55, bigMacWidth/1.45, 15, 20)
     pop();
 
@@ -126,6 +164,8 @@ function draw() {
 
     // se il cursore passa nella zona assegnata ad una nazione mostra il relativo nome
     if (mouseX > xPos-25 && mouseX < (xPos-25 + bigMacWidth)) {
+
+      fill('#FFFFFF')
       if (mouseX < windowWidth/2) {
         push();
           translate(windowWidth, windowHeight)
@@ -145,4 +185,5 @@ function draw() {
     }
 
   }
+
 }
